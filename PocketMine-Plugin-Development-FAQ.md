@@ -277,7 +277,7 @@ $yaw = acos($diff->z / cos($pitch));
 # The Virions Framework
 Virions is a framework that deals with shading of library (often abbreviated to "lib") code among PocketMine-MP plugins.
 
-Composer is a commonly used PHP library manager.
+[Composer](https://getcomposer.org/) is a commonly used PHP library manager.
 However, it has myriad shortages that would become fatal when comes to plugin development.
 
 While code-shading allows different versions or even editions of the code to simultaneously exist in the same runtime,
