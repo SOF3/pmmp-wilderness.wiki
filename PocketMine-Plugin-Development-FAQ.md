@@ -273,3 +273,67 @@ $yaw = acos($diff->z / cos($pitch));
 | :----: | :-----: |
 | _ref_ | Content is copied from the linked forum thread |
 | _src_ | Content is based on evidence from source code |
+
+# The Virions Framework
+Virions is a framework that deals with shading of library (often abbreviated to "lib") code among PocketMine-MP plugins.
+
+Composer is a commonly used PHP library manager.
+However, it has myriad shortages that would become fatal when comes to plugin development.
+
+While code-shading allows different versions or even editions of the code to simultaneously exist in the same runtime,
+it is not supported by Composer.
+For instance, [InvMenu](https://github.com/Muqsit/InvMenu) 3 and 4 had both been popular before the elimination of the former.
+
+And the Virions framework is the saviour to the problems.
+
+# Installation
+Without breaking [Poggit rule](https://poggit.pmmp.io/rules.edit) C1b or replacing the namespace in all files of a library,
+infecting (or injecting) its Virion is your only choice.
+But if you have not yet ready to release your plugin,
+loading Virions would be an easier way during development time.
+
+To begin an infection, you must first find the antigen of a Virion.
+Finding its Poggit-CI page is also a way out because the URL is supposed to contain the antigen.
+
+For example, `sof3/await-generator/await-generator` is the antigen of [poggit.pmmp.io/ci/SOF3/await-generator/await-geneator](https://poggit.pmmp.io/ci/SOF3/await-generator/await-geneator).
+
+## Poggit-CI page
+Libraries that are made for PocketMine-MP often build their Virion on Poggit-CI (the "Dev" section of Poggit).
+
+The following image demonstrates how you can find the Poggit-CI page of a Virion when it uses Poggit-CI to build PHAR:
+![Click the green checkmark on the bar of commit details](https://cdn.discordapp.com/attachments/419876965986729984/1043555372708925621/image.png)
+
+A PHAR file of the Virion can also be downloaded from its Poggit-CI page.
+
+## Infect with command line interface (CLI)
+This not only requires you to have PHP installed, but also have the Virion PHAR downloaded and have your plugin already packed to PHAR.
+```bash
+Path/To/php -dphar.readonly=0 <Path/To/Virion>.phar <Path/To/Plugin>.phar
+```
+(`php` would be `php.exe` for Windows users.)
+
+## Infect with Poggit-CI
+When you are building a plugin on Poggit-CI, it will create a .poggit.yml file in the repository of the plugin.
+You may set Virions to be infected inside it:
+```yml
+projects:
+  <Plugin>:
+    path: <Relative/Path/To/Plugin/Yml>
+    libs:
+      - src: <Virion Antigen> # First Virion.
+        version: <Version in SemVer>
+      - src: ... # Second.
+        version: ...
+      - ... # Third...
+```
+
+*(To know more about SemVer, please refer to https://nodesource.com/blog/semver-tilde-and-caret/)*
+
+## Loading Virion
+1. Download [DEVirion](https://poggit.pmmp.io/p/DEVirion).
+2. Create directory `virions` (beware of the `s`) at your server directory.
+3. Download the PHAR file of a Virion.
+4. Put it in the `virions` directory. (Not `virion` or `plugins`!)
+5. Expect a warning that looks like "Virions should be bundled into plugins, not redistributed separately! Do NOT use DEVirion on production servers!!".
+
+The warning reminds you to not use this method unless during development time.
