@@ -301,7 +301,8 @@ For example, `sof3/await-generator/await-generator` is the antigen of [poggit.pm
 Libraries that are made for PocketMine-MP often build their Virion on Poggit-CI (the "Dev" section of Poggit).
 
 The following image demonstrates how you can find the Poggit-CI page of a Virion when it uses Poggit-CI to build PHAR:
-![Click the green checkmark on the bar of commit details](https://cdn.discordapp.com/attachments/419876965986729984/1043555372708925621/image.png)
+![Click the green checkmark on the bar of commit details](https://user-images.githubusercontent.com/53002741/202865611-736181ab-4d23-43a6-afa8-1ae2302bf5b4.png)
+
 
 A PHAR file of the Virion can also be downloaded from its Poggit-CI page.
 
